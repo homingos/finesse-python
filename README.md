@@ -456,7 +456,7 @@ except ff.APIConnectionError:
 | `ConflictError` | 409 | `idempotency_in_progress` (a request with the same `Idempotency-Key` is still running) or `conflict` |
 | `PayloadTooLargeError` | 413 | Request body over 21 MiB |
 | `UnprocessableEntityError` | 422 | `invalid_input` (the engine could not use the text), or `idempotency_key_reused` |
-| `RateLimitError` | 429 | `rate_limited` / `concurrency_limited` (your plan's limits; see `retry_after`), or `too_many_sessions` |
+| `RateLimitError` | 429 | `rate_limited` / `concurrency_limited` (your plan's limits; see `retry_after`) |
 | `InternalServerError` | 5xx | `internal_error`, `upstream_error` (502), `upstream_busy` (503, see `retry_after`) or `unavailable`: retry |
 | `APIConnectionError` | | No response; `APITimeoutError` when it timed out |
 | `StreamError` | | A speech stream failed after it started |

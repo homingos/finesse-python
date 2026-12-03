@@ -78,7 +78,7 @@ class APIStatusError(FinesseError):
             ``rate_limited``, ``concurrency_limited``, ``internal_error``,
             ``upstream_error``, ``upstream_busy``, ``unavailable``; plan denials:
             ``insufficient_credits``, ``quota_exhausted``, ``feature_disabled``,
-            ``plan_limit_reached``; realtime: ``too_many_sessions``. ``None`` when absent.
+            ``plan_limit_reached``. ``None`` when absent.
         body: The decoded JSON body, or the raw text when it is not JSON.
         billing_remaining: ``X-Billing-Remaining`` header as an int, when sent.
         request_id: The service's ``X-Request-Id``, when sent.
@@ -171,7 +171,7 @@ class UnprocessableEntityError(APIStatusError):
 
 class RateLimitError(APIStatusError):
     """429: over the plan's requests per second (``rate_limited``) or concurrent synthesis
-    (``concurrency_limited``), or (realtime) ``too_many_sessions``. Wait ``retry_after``."""
+    (``concurrency_limited``, which also covers realtime session limits). Wait ``retry_after``."""
 
 
 class InternalServerError(APIStatusError):
