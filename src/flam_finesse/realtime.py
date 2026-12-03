@@ -451,7 +451,7 @@ class RealtimeSession:
         Raises:
             AuthenticationError, PaymentRequiredError, PermissionDeniedError: the handshake
                 was refused (bad key, no credits, plan lacks streaming).
-            RateLimitError: ``code == "too_many_sessions"``: the workspace already has its
+            RateLimitError: ``code == "concurrency_limited"``: the workspace already has its
                 maximum of concurrent sessions open.
             APIConnectionError, APITimeoutError: the service could not be reached.
             RealtimeError: the session closed earlier and cannot reconnect.
