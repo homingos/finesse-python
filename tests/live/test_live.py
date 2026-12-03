@@ -111,7 +111,7 @@ async def test_realtime_session_cap() -> None:
                 s = client.realtime.connect()
                 await s.open()
                 sessions.append(s)
-        assert info.value.code in ("concurrency_limited", "too_many_sessions")
+        assert info.value.code == "concurrency_limited"
         assert sessions, "at least one session should open"
     finally:
         await asyncio.gather(*(s.close() for s in sessions), return_exceptions=True)
