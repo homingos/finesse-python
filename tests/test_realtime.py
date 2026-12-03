@@ -392,7 +392,12 @@ def reject(status: int, body: Dict[str, Any]) -> Callable[[ServerConnection, Req
 @pytest.mark.parametrize(
     ("status", "body", "cls", "code"),
     [
-        (429, {"error": "concurrency_limited", "limit": 4}, ff.RateLimitError, "concurrency_limited"),
+        (
+            429,
+            {"error": "concurrency_limited", "limit": 4},
+            ff.RateLimitError,
+            "concurrency_limited",
+        ),
         (
             401,
             {"status": 401, "error": True, "message": "Invalid or missing API key"},
